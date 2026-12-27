@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-kenya-green: #14532d;
+  --color-kenya-red: #991b1b;
+  --color-kenya-ochre: #b45309;
+  --color-paper: #f6f5f1;
+  --color-ink: #182026;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f6f5f1;
+    color: #182026;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+.heritage-bar {
+  background: linear-gradient(
+    90deg,
+    #182026 0%,
+    #182026 30%,
+    #ffffff 30%,
+    #ffffff 33%,
+    #991b1b 33%,
+    #991b1b 67%,
+    #ffffff 67%,
+    #ffffff 70%,
+    #14532d 70%,
+    #14532d 100%
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .print-table {
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #1e293b !important;
+    padding: 4px 5px !important;
+    page-break-inside: avoid;
+  }
+
+  .print-table tr {
+    page-break-inside: avoid;
+  }
+
+  .page-break-before {
+    page-break-before: always;
+  }
+}
